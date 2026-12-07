@@ -88,17 +88,27 @@ export class DockerComposeService {
    * 错误信息走 i18n (en/zh_CN 等), 走 languages/*.json
    */
   static async saveComposeContent(instance: Instance, text: string): Promise<{ services: string[] }> {
-    // 空内容特殊处理: 如果开了 useCompose, 提示用户先填 compose YAML
-    if (text == null || text.trim() === "") {
-      if (instance.config.docker?.useCompose) {
-        throw new Error($t("TXT_CODE_compose_empty_error"));
-      }
-      // 未开 compose 时允许清空文件 (留空等同删除, 实际写入空字符串)
+    const content = text ?? "";
+    const useCompose = instance.config.docker?.useCompose;
+
+    // 开关关闭时 compose 不生效: 不做 service 是否存在/数量的判定, 允许清空文件或暂存草稿
+    if (!useCompose) {
+      await fs.mkdirp(this.getManagedComposeDir());
+      await fs.writeFile(this.getManagedComposePath(instance), content, "utf-8");
+      logger.info(
+        `[DockerCompose] Saved compose file for instance ${instance.instanceUuid} (useCompose off, validation skipped)`
+      );
+      return { services: [] };
+    }
+
+    // 开关开启时: 空内容提示用户先填 compose YAML
+    if (content.trim() === "") {
+      throw new Error($t("TXT_CODE_compose_empty_error"));
     }
 
     let parsed: any;
     try {
-      parsed = yaml.parse(text);
+      parsed = yaml.parse(content);
     } catch (e: any) {
       throw new Error($t("TXT_CODE_compose_invalid_yaml", { err: e?.message || String(e) }));
     }
@@ -115,7 +125,7 @@ export class DockerComposeService {
       );
     }
     await fs.mkdirp(this.getManagedComposeDir());
-    await fs.writeFile(this.getManagedComposePath(instance), text, "utf-8");
+    await fs.writeFile(this.getManagedComposePath(instance), content, "utf-8");
     logger.info(`[DockerCompose] Saved compose file for instance ${instance.instanceUuid}`);
     return { services };
   }

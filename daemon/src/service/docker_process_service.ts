@@ -830,7 +830,7 @@ export class DockerProcessAdapter extends EventEmitter implements IInstanceProce
     this.stopping = true;
     this.clearReconnectTimer();
     this.closeStream();
-    if (this.containerWrapper.instance.config.docker?.useCompose) {
+    if (this.containerWrapper?.instance?.config?.docker?.useCompose) {
       // Compose manages the container lifecycle: never remove the container ourselves.
       return;
     }
