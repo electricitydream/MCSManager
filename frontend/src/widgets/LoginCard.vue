@@ -156,10 +156,14 @@ onMounted(async () => {
           </a-typography-paragraph>
           <div class="account-input-container">
             <div
-              v-if="ssoInfo?.enabled && ssoInfo?.onlyMode && !ssoInfo?.hideLoginHint"
+              v-if="ssoInfo?.enabled && ssoInfo?.onlyMode"
               class="sso-only-container"
             >
-              <a-typography-paragraph type="secondary" class="mb-20">
+              <a-typography-paragraph
+                v-if="!ssoInfo?.hideLoginHint"
+                type="secondary"
+                class="mb-20"
+              >
                 {{ t("TXT_CODE_SSO_ONLY_MODE_WARN") }}
               </a-typography-paragraph>
               <a-button size="large" type="primary" block @click="handleSsoLogin">
