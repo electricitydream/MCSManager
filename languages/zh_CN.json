@@ -3081,6 +3081,8 @@
   "TXT_CODE_SSO_OAUTH2_REQUIRES_URLS": "OAuth 2.0 模式下需要配置 Authorize URL、Token URL 和 Userinfo URL。",
   "TXT_CODE_SSO_ONLY_MODE": "仅使用第三方登录",
   "TXT_CODE_SSO_ONLY_MODE_DESC": "启用后将禁用密码登录，仅允许通过 SSO 方式登录。",
+  "TXT_CODE_SSO_HIDE_LOGIN_HINT": "隐藏登录页提示",
+  "TXT_CODE_SSO_HIDE_LOGIN_HINT_DESC": "开启后，仅 SSO 登录模式下的登录页不再显示「密码登录已禁用，请使用 SSO 方式登录。」提示。",
   "TXT_CODE_SSO_AUTO_REDIRECT": "自动跳转至 SSO 登录",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "开启后访问登录页面时将自动跳转到 SSO 提供商进行登录。可通过在登录地址后添加 ?ssoAutoRedirect=false 临时关闭自动跳转。",
   "TXT_CODE_SSO_PROVIDER_NAME": "提供商名称",

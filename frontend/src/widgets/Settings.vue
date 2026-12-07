@@ -1470,6 +1470,27 @@ onUnmounted(() => {
 
                     <a-form-item>
                       <a-typography-title :level="5">
+                        {{ t("TXT_CODE_SSO_HIDE_LOGIN_HINT") }}
+                      </a-typography-title>
+                      <a-typography-paragraph type="secondary">
+                        {{ t("TXT_CODE_SSO_HIDE_LOGIN_HINT_DESC") }}
+                      </a-typography-paragraph>
+                      <a-select
+                        v-model:value.prop="(formData as any).ssoHideLoginHint"
+                        style="max-width: 320px"
+                      >
+                        <a-select-option
+                          v-for="item in allYesNo"
+                          :key="item.value"
+                          :value="item.value"
+                        >
+                          {{ item.label }}
+                        </a-select-option>
+                      </a-select>
+                    </a-form-item>
+
+                    <a-form-item>
+                      <a-typography-title :level="5">
                         {{ t("TXT_CODE_SSO_AUTO_REDIRECT") }}
                       </a-typography-title>
                       <a-typography-paragraph type="secondary">

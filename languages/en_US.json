@@ -3081,6 +3081,8 @@
   "TXT_CODE_SSO_OAUTH2_REQUIRES_URLS": "OAuth 2.0 mode requires Authorize URL, Token URL, and Userinfo URL.",
   "TXT_CODE_SSO_ONLY_MODE": "SSO Only Mode",
   "TXT_CODE_SSO_ONLY_MODE_DESC": "When enabled, password login will be disabled and only SSO login is allowed.",
+  "TXT_CODE_SSO_HIDE_LOGIN_HINT": "Hide Login Page Hint",
+  "TXT_CODE_SSO_HIDE_LOGIN_HINT_DESC": "When enabled, the login page no longer shows the \"Password login is disabled, please use SSO login.\" hint in SSO-only mode.",
   "TXT_CODE_SSO_AUTO_REDIRECT": "Auto Redirect to SSO Login",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "When enabled, visiting the login page will automatically redirect to the SSO provider. Append ?ssoAutoRedirect=false to the login URL to temporarily disable.",
   "TXT_CODE_SSO_PROVIDER_NAME": "Provider Name",

@@ -269,6 +269,7 @@ export interface SsoPublicConfig {
   enabled: boolean;
   onlyMode: boolean;
   autoRedirect: boolean;
+  hideLoginHint: boolean;
   providerName: string;
   iconUrl: string;
 }

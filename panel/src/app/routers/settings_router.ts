@@ -241,6 +241,8 @@ router.put("/setting", permission({ level: ROLE.ADMIN }), async (ctx) => {
     if (config.ssoOnlyMode != null) systemConfig.ssoOnlyMode = Boolean(config.ssoOnlyMode);
     if (config.ssoAutoRedirect != null)
       systemConfig.ssoAutoRedirect = Boolean(config.ssoAutoRedirect);
+    if (config.ssoHideLoginHint != null)
+      systemConfig.ssoHideLoginHint = Boolean(config.ssoHideLoginHint);
     if (config.ssoProviderName != null)
       systemConfig.ssoProviderName = String(config.ssoProviderName);
     if (config.ssoIconUrl != null) {

@@ -319,6 +319,7 @@ export function getPublicSsoConfig() {
     enabled: systemConfig.ssoEnabled,
     onlyMode: systemConfig.ssoOnlyMode,
     autoRedirect: systemConfig.ssoAutoRedirect,
+    hideLoginHint: systemConfig.ssoHideLoginHint,
     providerName: systemConfig.ssoProviderName,
     iconUrl: systemConfig.ssoIconUrl
   };

@@ -120,6 +120,8 @@ export default class SystemConfig {
   ssoType: "oidc" | "oauth2" = "oidc";
   ssoOnlyMode = false;
   ssoAutoRedirect = false;
+  // Hide the "password login is disabled" hint on the login page (only affects ssoOnlyMode)
+  ssoHideLoginHint = false;
   ssoProviderName = "";
   ssoIconUrl = "";
   // OIDC-specific

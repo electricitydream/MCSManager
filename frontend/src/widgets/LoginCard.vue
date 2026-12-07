@@ -155,7 +155,10 @@ onMounted(async () => {
             {{ t("TXT_CODE_5b60ad00") }}
           </a-typography-paragraph>
           <div class="account-input-container">
-            <div v-if="ssoInfo?.enabled && ssoInfo?.onlyMode" class="sso-only-container">
+            <div
+              v-if="ssoInfo?.enabled && ssoInfo?.onlyMode && !ssoInfo?.hideLoginHint"
+              class="sso-only-container"
+            >
               <a-typography-paragraph type="secondary" class="mb-20">
                 {{ t("TXT_CODE_SSO_ONLY_MODE_WARN") }}
               </a-typography-paragraph>
